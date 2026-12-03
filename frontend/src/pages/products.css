@@ -1,0 +1,270 @@
+
+.products-page {
+    min-height: 100vh;
+    background: #fff7f7;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #442222;
+}
+
+.products-nav {
+    min-height: 70px;
+    background: #b5121b;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.products-logo {
+    color: white;
+    font-size: 19px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.products-nav nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.products-nav nav a {
+    color: white;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.cart-link {
+    background: white;
+    color: #b5121b;
+    padding: 10px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.products-content {
+    max-width: 1150px;
+    margin: auto;
+    padding: 28px 22px 50px;
+}
+
+.shop-banner {
+    background: linear-gradient(120deg, #b5121b, #e85b69);
+    color: white;
+    padding: 35px 30px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.banner-small {
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.shop-banner h1 {
+    font-size: 27px;
+    line-height: 1.4;
+    margin: 12px 0;
+}
+
+.shop-banner p {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.shop-tools {
+    margin-top: 28px;
+}
+
+.shop-tools input {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid #edcccc;
+    border-radius: 15px;
+    background: white;
+    font-size: 14px;
+    outline: none;
+}
+
+.shop-tools input:focus {
+    border-color: #b5121b;
+    box-shadow: 0 0 0 3px rgba(181, 18, 27, 0.08);
+}
+
+.category-list {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 17px;
+}
+
+.category {
+    border: 1px solid #edcccc;
+    background: white;
+    color: #87343a;
+    border-radius: 20px;
+    padding: 9px 15px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.category:hover,
+.category.active {
+    background: #b5121b;
+    color: white;
+    border-color: #b5121b;
+}
+
+.product-section {
+    margin-top: 32px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    color: #a20f19;
+    font-size: 20px;
+    margin: 0;
+}
+
+.section-heading span {
+    color: #886666;
+    font-size: 12px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.product-card {
+    background: white;
+    border: 1px solid #f0dada;
+    border-radius: 17px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(150, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(150, 0, 0, 0.10);
+}
+
+.product-picture {
+    min-height: 145px;
+    background: #fff0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.product-picture span {
+    font-size: 65px;
+}
+
+.product-details {
+    padding: 15px;
+}
+
+.product-category {
+    color: #a45a60;
+    font-size: 11px;
+}
+
+.product-details h3 {
+    color: #57252a;
+    font-size: 15px;
+    margin: 8px 0 15px;
+}
+
+.product-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.product-bottom strong {
+    color: #b5121b;
+    font-size: 14px;
+}
+
+.product-bottom button {
+    background: #b5121b;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.product-bottom button:hover {
+    background: #890d15;
+}
+
+.no-products {
+    text-align: center;
+    color: #886666;
+    padding: 35px 10px;
+    font-size: 14px;
+}
+
+@media (max-width: 850px) {
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    .products-nav {
+        justify-content: center;
+    }
+
+    .products-nav nav {
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .shop-banner {
+        padding: 25px 18px;
+    }
+
+    .shop-banner h1 {
+        font-size: 21px;
+    }
+
+    .product-grid {
+        gap: 12px;
+    }
+
+    .product-picture {
+        min-height: 115px;
+    }
+
+    .product-picture span {
+        font-size: 48px;
+    }
+
+    .product-details {
+        padding: 11px;
+    }
+
+    .product-details h3 {
+        font-size: 13px;
+    }
+}

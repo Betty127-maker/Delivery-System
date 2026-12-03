@@ -38,7 +38,7 @@ function Login() {
             localStorage.setItem("token", data.token);
             localStorage.setItem("user", JSON.stringify(data.user));
 
-            navigate("/");
+            navigate("/Dashboard");
         } catch (error) {
             setMessage("Could not connect to the server. Please try again.");
         } finally {
