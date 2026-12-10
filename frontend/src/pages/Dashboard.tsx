@@ -1,8 +1,10 @@
 
-import { Link, Navigate } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import "./dashboard.css";
 
 function Dashboard() {
+    const navigate = useNavigate();
+
     const user = (() => {
         try {
             return JSON.parse(localStorage.getItem("user") || "null");
@@ -24,10 +26,11 @@ function Dashboard() {
         return <Navigate to="/login" replace />;
     }
 
+    // Log out and return to the login page.
     const handleLogout = () => {
         localStorage.removeItem("token");
         localStorage.removeItem("user");
-        window.location.href = "/login";
+        navigate("/login", { replace: true });
     };
 
     return (
