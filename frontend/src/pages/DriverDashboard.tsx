@@ -1,33 +1,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./driver-dashboard.css";
-
-type DeliveryItem = {
-    id: number;
-    product_name: string;
-    quantity: number;
-    line_total: number | string;
-};
-
-type Delivery = {
-    id: number;
-    customer_name: string;
-    contact_number: string;
-    delivery_address: string;
-    delivery_date: string;
-    delivery_time: string;
-    delivery_notes: string | null;
-    total_amount: number | string;
-    status: string;
-    items: DeliveryItem[];
-};
-
-type DeliveryFilter =
-    | "all"
-    | "assigned"
-    | "out_for_delivery"
-    | "delivered";
 
 import { API_URL } from "../api";
 
@@ -43,7 +17,7 @@ function getDriverName() {
     }
 }
 
-function formatDeliveryDate(date: string) {
+function formatDeliveryDate(date) {
     if (!date) return "Not specified";
 
     const parsedDate = new Date(`${date.slice(0, 10)}T00:00:00`);
@@ -59,20 +33,28 @@ function formatDeliveryDate(date: string) {
     });
 }
 
-function formatStatus(status: string) {
+function formatStatus(status) {
     return status.replace(/_/g, " ");
 }
 
 function DriverDashboard() {
-    const [deliveries, setDeliveries] = useState<Delivery[]>([]);
+    const navigate = useNavigate();
+
+    const [deliveries, setDeliveries] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [message, setMessage] = useState("");
-    const [savingId, setSavingId] = useState<number | null>(null);
-    const [activeFilter, setActiveFilter] =
-        useState<DeliveryFilter>("all");
+    const [savingId, setSavingId] = useState(null);
+    const [activeFilter, setActiveFilter] = useState("all");
 
     const driverName = getDriverName();
+
+    // Log out and return to login page.
+    const handleLogout = () => {
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+        navigate("/login", { replace: true });
+    };
 
     const loadDeliveries = useCallback(async (showLoading = true) => {
         const token = localStorage.getItem("token");
@@ -130,14 +112,10 @@ function DriverDashboard() {
     }, []);
 
     useEffect(() => {
-        // eslint-disable-next-line react-hooks/set-state-in-effect -- Start the initial API request from this effect.
         void loadDeliveries();
     }, [loadDeliveries]);
 
-    const updateDeliveryStatus = async (
-        deliveryId: number,
-        status: "out_for_delivery" | "delivered"
-    ) => {
+    const updateDeliveryStatus = async (deliveryId, status) => {
         if (savingId !== null) return;
 
         if (status === "delivered") {
@@ -195,15 +173,15 @@ function DriverDashboard() {
     };
 
     const pendingDeliveries = deliveries.filter(
-        (delivery) => delivery.status === "assigned"
+        delivery => delivery.status === "assigned"
     ).length;
 
     const activeDeliveries = deliveries.filter(
-        (delivery) => delivery.status === "out_for_delivery"
+        delivery => delivery.status === "out_for_delivery"
     ).length;
 
     const completedDeliveries = deliveries.filter(
-        (delivery) => delivery.status === "delivered"
+        delivery => delivery.status === "delivered"
     ).length;
 
     const filteredDeliveries = useMemo(() => {
@@ -212,15 +190,11 @@ function DriverDashboard() {
         }
 
         return deliveries.filter(
-            (delivery) => delivery.status === activeFilter
+            delivery => delivery.status === activeFilter
         );
     }, [deliveries, activeFilter]);
 
-    const filters: {
-        value: DeliveryFilter;
-        label: string;
-        count: number;
-    }[] = [
+    const filters = [
         {
             value: "all",
             label: "All",
@@ -259,11 +233,8 @@ function DriverDashboard() {
                     </a>
 
                     <button
-                        onClick={() => {
-                            localStorage.removeItem("token");
-                            localStorage.removeItem("user");
-                            window.location.href = "/login";
-                        }}
+                        type="button"
+                        onClick={handleLogout}
                     >
                         Logout
                     </button>
@@ -339,7 +310,7 @@ function DriverDashboard() {
                         className="driver-filter-list"
                         aria-label="Filter deliveries by status"
                     >
-                        {filters.map((filter) => (
+                        {filters.map(filter => (
                             <button
                                 key={filter.value}
                                 type="button"
@@ -383,7 +354,7 @@ function DriverDashboard() {
                         </div>
                     ) : (
                         <div className="driver-delivery-list">
-                            {filteredDeliveries.map((delivery) => (
+                            {filteredDeliveries.map(delivery => (
                                 <article
                                     className="driver-delivery-card"
                                     key={delivery.id}
@@ -438,7 +409,7 @@ function DriverDashboard() {
                                     <div className="driver-order-items">
                                         <h4>Order Items</h4>
 
-                                        {(delivery.items || []).map((item) => (
+                                        {(delivery.items || []).map(item => (
                                             <div key={item.id}>
                                                 <span>
                                                     {item.product_name} × {item.quantity}
