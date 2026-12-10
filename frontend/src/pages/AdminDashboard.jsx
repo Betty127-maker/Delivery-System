@@ -1,18 +1,18 @@
 
 import { useEffect, useState } from "react";
-import { Link, Navigate } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import "./admin-dashboard.css";
 
 import { API_URL } from "../api";
 
-function formatMoney(amount) {
+function formatMoney(amount: number) {
     return new Intl.NumberFormat("en-ZA", {
         style: "currency",
         currency: "ZAR"
     }).format(Number(amount) || 0);
 }
 
-function getDateKey(date) {
+function getDateKey(date: Date) {
     const year = date.getFullYear();
     const month = String(date.getMonth() + 1).padStart(2, "0");
     const day = String(date.getDate()).padStart(2, "0");
@@ -20,7 +20,7 @@ function getDateKey(date) {
     return `${year}-${month}-${day}`;
 }
 
-function getMonday(date) {
+function getMonday(date: Date) {
     const monday = new Date(date);
     monday.setHours(0, 0, 0, 0);
 
@@ -31,18 +31,27 @@ function getMonday(date) {
 }
 
 function AdminDashboard() {
-    const user = JSON.parse(localStorage.getItem("user") || "null");
+    const navigate = useNavigate();
 
-    const [orders, setOrders] = useState([]);
+    const user = (() => {
+        try {
+            return JSON.parse(localStorage.getItem("user") || "null");
+        } catch {
+            return null;
+        }
+    })();
+
+    const [orders, setOrders] = useState<any[]>([]);
     const [loading, setLoading] = useState(true);
     const [refreshing, setRefreshing] = useState(false);
     const [error, setError] = useState("");
-    const [lastUpdated, setLastUpdated] = useState(null);
+    const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
 
+    // Log out and return to login page.
     const handleLogout = () => {
         localStorage.removeItem("token");
         localStorage.removeItem("user");
-        window.location.href = "/login";
+        navigate("/login", { replace: true });
     };
 
     useEffect(() => {
@@ -165,7 +174,7 @@ function AdminDashboard() {
         order => order.status !== "cancelled"
     );
 
-    const getOrderDate = order => {
+    const getOrderDate = (order: any): Date | null => {
         const date = new Date(order.created_at);
         return Number.isNaN(date.getTime()) ? null : date;
     };
@@ -472,3 +481,4 @@ function AdminDashboard() {
 }
 
 export default AdminDashboard;
+
