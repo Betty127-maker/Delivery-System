@@ -1,7 +1,11 @@
 
+         
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "./products.css";
+
+import { API_URL } from "../api";
+import { getProductImage, isPackagedProduct } from "../productImages";
 
 type Product = {
     id: number;
@@ -13,9 +17,6 @@ type Product = {
 type CartItem = Product & {
     quantity: number;
 };
-
-import { API_URL } from "../api";
-import { getProductImage, isPackagedProduct } from "../productImages";
 
 function Products() {
     const [products, setProducts] = useState<Product[]>([]);
@@ -40,7 +41,7 @@ function Products() {
         }
     });
 
-    // LOAD ACTIVE PRODUCTS FROM THE BACKEND
+    // LOAD ACTIVE PRODUCTS FROM THE DATABASE
     useEffect(() => {
         const loadProducts = async () => {
             try {
@@ -54,7 +55,9 @@ function Products() {
                 }
 
                 if (!Array.isArray(data)) {
-                    throw new Error("The server returned an invalid product list.");
+                    throw new Error(
+                        "The server returned an invalid product list."
+                    );
                 }
 
                 const databaseProducts: Product[] = data.map((item) => ({
@@ -196,6 +199,7 @@ function Products() {
                 <section className="product-section">
                     <div className="section-heading">
                         <h2>Our Sweet Collection</h2>
+
                         <span>
                             {loading
                                 ? "Loading..."
@@ -235,8 +239,15 @@ function Products() {
                                     >
                                         <div className="product-picture">
                                             <img
-                                                src={getProductImage(product.category, product.name)}
-                                                className={isPackagedProduct(product.name) ? "packaged-product" : undefined}
+                                                src={getProductImage(
+                                                    product.category,
+                                                    product.name
+                                                )}
+                                                className={
+                                                    isPackagedProduct(product.name)
+                                                        ? "packaged-product"
+                                                        : undefined
+                                                }
                                                 alt={product.name}
                                                 loading="lazy"
                                             />
@@ -282,3 +293,5 @@ function Products() {
 }
 
 export default Products;
+               
+
