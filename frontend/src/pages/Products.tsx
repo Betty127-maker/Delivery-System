@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "./products.css";
 
@@ -8,40 +8,86 @@ type Product = {
     name: string;
     category: string;
     price: number;
-    emoji: string;
 };
 
-const products: Product[] = [
-    { id: 1, name: "Gummy Bears", category: "Gummies", price: 15, emoji: "🐻" },
-    { id: 2, name: "Jelly Beans", category: "Gummies", price: 12, emoji: "🍬" },
-    { id: 3, name: "Chocolate Bars", category: "Chocolates", price: 20, emoji: "🍫" },
-    { id: 4, name: "Chocolate Buttons", category: "Chocolates", price: 10, emoji: "🍫" },
-    { id: 5, name: "Lollipops", category: "Lollipops", price: 8, emoji: "🍭" },
-    { id: 6, name: "Candy Canes", category: "Hard Sweets", price: 10, emoji: "🍬" },
-    { id: 7, name: "Fruit Drops", category: "Hard Sweets", price: 12, emoji: "🍡" },
-    { id: 8, name: "Marshmallows", category: "Other Treats", price: 18, emoji: "☁️" }
-];
+type CartItem = Product & {
+    quantity: number;
+};
+
+import { API_URL } from "../api";
+import { getProductImage, isPackagedProduct } from "../productImages";
 
 function Products() {
+    const [products, setProducts] = useState<Product[]>([]);
     const [search, setSearch] = useState("");
     const [category, setCategory] = useState("All");
-    const [cartCount, setCartCount] = useState(() => {
-        const cart = JSON.parse(localStorage.getItem("cart") || "[]");
-        return cart.reduce(
-            (total: number, item: { quantity: number }) => total + item.quantity,
-            0
-        );
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
+
+    const [cartCount, setCartCount] = useState<number>(() => {
+        try {
+            const cart = JSON.parse(localStorage.getItem("cart") || "[]");
+
+            if (!Array.isArray(cart)) return 0;
+
+            return cart.reduce(
+                (total: number, item: { quantity?: number }) =>
+                    total + (Number(item.quantity) || 0),
+                0
+            );
+        } catch {
+            return 0;
+        }
     });
 
+    // LOAD ACTIVE PRODUCTS FROM THE BACKEND
+    useEffect(() => {
+        const loadProducts = async () => {
+            try {
+                const response = await fetch(`${API_URL}/api/products`);
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        data.message || "Unable to load products."
+                    );
+                }
+
+                if (!Array.isArray(data)) {
+                    throw new Error("The server returned an invalid product list.");
+                }
+
+                const databaseProducts: Product[] = data.map((item) => ({
+                    id: Number(item.id),
+                    name: String(item.name),
+                    category: String(item.category),
+                    price: Number(item.price)
+                }));
+
+                setProducts(databaseProducts);
+            } catch (err) {
+                setError(
+                    err instanceof Error
+                        ? err.message
+                        : "Unable to connect to the shop."
+                );
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        void loadProducts();
+    }, []);
+
+    // CREATE CATEGORY FILTERS FROM DATABASE PRODUCTS
     const categories = [
         "All",
-        "Gummies",
-        "Chocolates",
-        "Lollipops",
-        "Hard Sweets",
-        "Other Treats"
+        ...Array.from(
+            new Set(products.map((product) => product.category))
+        )
     ];
 
+    // SEARCH AND FILTER PRODUCTS
     const filteredProducts = products.filter((product) => {
         const matchesSearch = product.name
             .toLowerCase()
@@ -53,46 +99,71 @@ function Products() {
         return matchesSearch && matchesCategory;
     });
 
+    // ADD PRODUCT TO CART
     const addToCart = (product: Product) => {
-        const cart = JSON.parse(localStorage.getItem("cart") || "[]");
+        try {
+            const storedCart = JSON.parse(
+                localStorage.getItem("cart") || "[]"
+            );
 
-        const existingProduct = cart.find(
-            (item: Product & { quantity: number }) => item.id === product.id
-        );
+            const cart: CartItem[] = Array.isArray(storedCart)
+                ? storedCart
+                : [];
 
-        if (existingProduct) {
-            existingProduct.quantity += 1;
-        } else {
-            cart.push({ ...product, quantity: 1 });
+            const existingProduct = cart.find(
+                (item) => item.id === product.id
+            );
+
+            if (existingProduct) {
+                existingProduct.quantity += 1;
+            } else {
+                cart.push({
+                    ...product,
+                    quantity: 1
+                });
+            }
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+
+            setCartCount(
+                cart.reduce(
+                    (total, item) => total + item.quantity,
+                    0
+                )
+            );
+        } catch {
+            setError("Unable to update your cart. Please try again.");
         }
-
-        localStorage.setItem("cart", JSON.stringify(cart));
-        setCartCount((previous) => previous + 1);
     };
 
     return (
         <div className="products-page">
             <header className="products-nav">
-                <Link to="/dashboard" className="products-logo">
-                    ⭐ Sweets of Stars
+                <Link to="/" className="products-logo">
+                    Ã¢Â­Â Sweets of Stars
                 </Link>
 
                 <nav>
-                    <Link to="/dashboard">Home</Link>
-                    <Link to="/products">Shop</Link>
                     <Link to="/orders">My Orders</Link>
                 </nav>
 
                 <Link to="/cart" className="cart-link">
-                    🛒 Cart ({cartCount})
+                    Ã°Å¸â€ºâ€™ Cart ({cartCount})
                 </Link>
             </header>
 
             <main className="products-content">
                 <section className="shop-banner">
-                    <p className="banner-small">WELCOME TO SWEETS OF STARS</p>
-                    <h1>Life is sweeter with a little treat! 🍭</h1>
-                    <p>Find your favourite sweets and have them delivered to your door.</p>
+                    <p className="banner-small">
+                        WELCOME TO SWEETS OF STARS
+                    </p>
+
+                    <h1>Life is sweeter with a little treat! Ã°Å¸ÂÂ­</h1>
+
+                    <p>
+                        Find your favourite sweets and have them
+                        delivered to your door.
+                    </p>
                 </section>
 
                 <section className="shop-tools">
@@ -100,58 +171,109 @@ function Products() {
                         type="search"
                         placeholder="Search for sweets..."
                         value={search}
-                        onChange={(e) => setSearch(e.target.value)}
+                        onChange={(event) => setSearch(event.target.value)}
                     />
 
-                    <div className="category-list">
-                        {categories.map((item) => (
-                            <button
-                                key={item}
-                                className={category === item ? "category active" : "category"}
-                                onClick={() => setCategory(item)}
-                            >
-                                {item}
-                            </button>
-                        ))}
-                    </div>
+                    {!loading && !error && products.length > 0 && (
+                        <div className="category-list">
+                            {categories.map((item) => (
+                                <button
+                                    key={item}
+                                    className={
+                                        category === item
+                                            ? "category active"
+                                            : "category"
+                                    }
+                                    onClick={() => setCategory(item)}
+                                >
+                                    {item}
+                                </button>
+                            ))}
+                        </div>
+                    )}
                 </section>
 
                 <section className="product-section">
                     <div className="section-heading">
                         <h2>Our Sweet Collection</h2>
-                        <span>{filteredProducts.length} products</span>
+                        <span>
+                            {loading
+                                ? "Loading..."
+                                : `${filteredProducts.length} products`}
+                        </span>
                     </div>
 
-                    <div className="product-grid">
-                        {filteredProducts.map((product) => (
-                            <article className="product-card" key={product.id}>
-                                <div className="product-picture">
-                                    <span>{product.emoji}</span>
-                                </div>
-
-                                <div className="product-details">
-                                    <span className="product-category">
-                                        {product.category}
-                                    </span>
-
-                                    <h3>{product.name}</h3>
-
-                                    <div className="product-bottom">
-                                        <strong>R {product.price.toFixed(2)}</strong>
-
-                                        <button onClick={() => addToCart(product)}>
-                                            + Add
-                                        </button>
-                                    </div>
-                                </div>
-                            </article>
-                        ))}
-                    </div>
-
-                    {filteredProducts.length === 0 && (
+                    {loading && (
                         <p className="no-products">
-                            No sweets found. Try another search.
+                            Loading our sweet collection...
                         </p>
+                    )}
+
+                    {error && (
+                        <p className="no-products">
+                            {error}
+                        </p>
+                    )}
+
+                    {!loading && !error && products.length === 0 && (
+                        <div className="no-products">
+                            <h3>Our collection is being prepared!</h3>
+                            <p>
+                                There are no sweets available yet.
+                                Please check back soon.
+                            </p>
+                        </div>
+                    )}
+
+                    {!loading && !error && products.length > 0 && (
+                        <>
+                            <div className="product-grid">
+                                {filteredProducts.map((product) => (
+                                    <article
+                                        className="product-card"
+                                        key={product.id}
+                                    >
+                                        <div className="product-picture">
+                                            <img
+                                                src={getProductImage(product.category, product.name)}
+                                                className={isPackagedProduct(product.name) ? "packaged-product" : undefined}
+                                                alt={product.name}
+                                                loading="lazy"
+                                            />
+                                        </div>
+
+                                        <div className="product-details">
+                                            <span className="product-category">
+                                                {product.category}
+                                            </span>
+
+                                            <h3>{product.name}</h3>
+
+                                            <div className="product-bottom">
+                                                <strong>
+                                                    R {product.price.toFixed(2)}
+                                                </strong>
+
+                                                <button
+                                                    onClick={() =>
+                                                        addToCart(product)
+                                                    }
+                                                >
+                                                    + Add
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </article>
+                                ))}
+                            </div>
+
+                            {filteredProducts.length === 0 && (
+                                <p className="no-products">
+                                    No sweets match your search.
+                                    Try another search or category.
+                                </p>
+                            )}
+                        </>
                     )}
                 </section>
             </main>

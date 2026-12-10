@@ -1,19 +1,14 @@
-
 :root {
     font-family: Arial, Helvetica, sans-serif;
     font-size: 14px;
     line-height: 1.5;
     font-weight: 400;
     color: #442222;
-    background: #fff5f5;
-
     font-synthesis: none;
     text-rendering: optimizeLegibility;
 }
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 html, body, #root {
     width: 100%;
@@ -24,8 +19,60 @@ html, body, #root {
 body {
     min-width: 320px;
     min-height: 100vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.28)), url('/images/sos-background.jpeg') center / cover fixed no-repeat !important;
 }
 
-button, input {
-    font: inherit;
+button, input { font: inherit; }
+
+/* Let the photo show through every page wrapper. */
+.sweet-home, .auth-page, .cart-page, .checkout-page, .dashboard, .driver-dashboard, .my-orders-page, .products-page, .track-page, .admin-dashboard-page, .admin-orders-page, .admin-products-page {
+    background: transparent !important;
+}
+
+/* Keep authentication pages within the viewport and compact registration. */
+.auth-page {
+    height: 100dvh !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+}
+
+.register-page .auth-card { padding: 14px 24px; }
+.register-page .auth-brand { margin-bottom: 8px; }
+.register-page .auth-brand-icon {
+    width: 36px;
+    height: 36px;
+    margin-bottom: 4px;
+    font-size: 21px;
+}
+.register-page .auth-heading { margin-bottom: 8px; }
+.register-page .auth-heading h1 {
+    margin: 4px 0;
+    font-size: 24px;
+}
+.register-page .auth-form { gap: 7px; }
+.register-page .auth-field { gap: 3px; }
+.register-page .auth-input-wrapper { height: 38px; }
+.register-page .auth-submit { min-height: 40px; }
+.register-page .auth-divider { margin: 6px 0 4px; }
+.register-page .auth-footer {
+    margin-top: 8px;
+    padding-top: 6px;
+}
+
+@media (max-width: 480px) {
+    .register-page .auth-card { padding: 14px 16px; }
+}
+
+@media (min-height: 560px) {
+    .register-page {
+        height: 100dvh !important;
+        min-height: 0 !important;
+        overflow: hidden !important;
+        padding: 8px 12px;
+    }
+}
+
+@media (min-height: 650px) {
+    .login-page { overflow: hidden !important; }
 }

@@ -1,0 +1,314 @@
+
+/* =================================
+   SWEETS OF STARS - MY ORDERS
+================================= */
+
+.my-orders-page {
+    min-height: 100vh;
+    background: #fff7f8;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #54212b;
+    padding: 40px 5%;
+    box-sizing: border-box;
+}
+
+/* PAGE HEADER */
+
+.my-orders-header {
+    max-width: 1150px;
+    margin: 0 auto 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.my-orders-header h1 {
+    color: #c41230;
+    font-size: 30px;
+    font-weight: 800;
+    margin: 0 0 10px;
+}
+
+.my-orders-header p {
+    color: #88666d;
+    font-size: 14px;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* BUTTONS */
+
+.orders-back-button,
+.orders-shop-button,
+.track-order-button {
+    display: inline-block;
+    background: #c41230;
+    color: #ffffff;
+    padding: 12px 21px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.orders-back-button:hover,
+.orders-shop-button:hover,
+.track-order-button:hover {
+    background: #a20f28;
+    transform: translateY(-2px);
+}
+
+/* LOADING, ERROR AND EMPTY STATES */
+
+.orders-message,
+.orders-error,
+.orders-empty {
+    max-width: 1150px;
+    margin: 20px auto;
+    background: #ffffff;
+    border: 1px solid #f3dce1;
+    border-radius: 20px;
+    padding: 30px;
+    color: #76545c;
+    box-shadow: 0 6px 20px rgba(84, 33, 43, 0.05);
+}
+
+.orders-message {
+    text-align: center;
+}
+
+.orders-error {
+    color: #a20f28;
+    background: #fff0f3;
+    border-color: #f3cbd3;
+}
+
+.orders-empty {
+    text-align: center;
+    padding: 45px 25px;
+}
+
+.orders-empty h2 {
+    color: #c41230;
+    font-size: 23px;
+}
+
+.orders-empty p {
+    color: #88666d;
+    font-size: 14px;
+    margin-bottom: 22px;
+    line-height: 1.6;
+}
+
+/* ORDERS GRID */
+
+.orders-list {
+    max-width: 1150px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+/* INDIVIDUAL ORDER CARD */
+
+.my-order-card {
+    background: #ffffff;
+    padding: 26px;
+    border-radius: 20px;
+    border: 1px solid #f3dce1;
+    box-shadow: 0 6px 20px rgba(84, 33, 43, 0.05);
+    transition: 0.2s ease;
+}
+
+.my-order-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(84, 33, 43, 0.09);
+}
+
+/* ORDER HEADER */
+
+.my-order-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #f3e1e4;
+    padding-bottom: 18px;
+}
+
+.my-order-top h2 {
+    color: #c41230;
+    font-size: 20px;
+    margin: 0 0 8px;
+}
+
+.my-order-top p {
+    color: #88666d;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* ORDER STATUS */
+
+.order-status {
+    display: inline-block;
+    padding: 8px 13px;
+    border-radius: 30px;
+    background: #fff0f3;
+    color: #c41230;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.status-confirmed {
+    background: #fff0f3;
+    color: #c41230;
+}
+
+.status-assigned {
+    background: #f0edff;
+    color: #6046a5;
+}
+
+.status-delivered {
+    background: #e8f7eb;
+    color: #23843a;
+}
+
+.status-cancelled {
+    background: #fce8e8;
+    color: #a20f28;
+}
+
+.status-out_for_delivery {
+    background: #fff3df;
+    color: #875400;
+}
+
+/* DELIVERY DETAILS */
+
+.my-order-details {
+    padding: 17px 0;
+}
+
+.my-order-details p {
+    color: #76545c;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.my-order-details strong {
+    color: #c41230;
+}
+
+/* ORDER ITEMS */
+
+.my-order-items {
+    border-top: 1px solid #f3e1e4;
+    padding-top: 18px;
+}
+
+.my-order-items h3 {
+    color: #c41230;
+    font-size: 16px;
+    margin: 0 0 13px;
+}
+
+.my-order-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: #76545c;
+    font-size: 13px;
+    padding: 10px 0;
+    border-bottom: 1px solid #fff0f3;
+    line-height: 1.5;
+}
+
+.my-order-item span:last-child {
+    font-weight: 600;
+    white-space: nowrap;
+    color: #54212b;
+}
+
+/* ORDER TOTAL */
+
+.my-order-total {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: #c41230;
+    font-size: 16px;
+    padding: 17px 0;
+    margin-bottom: 8px;
+    border-top: 1px solid #f3e1e4;
+}
+
+/* TRACK DELIVERY BUTTON */
+
+.track-order-button {
+    margin-top: 8px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+/* RESPONSIVE LAYOUT */
+
+@media (max-width: 850px) {
+    .orders-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 750px) {
+    .my-orders-page {
+        padding: 30px 5%;
+    }
+
+    .my-orders-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .my-orders-header h1 {
+        font-size: 26px;
+    }
+
+    .my-order-card {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 450px) {
+    .my-orders-page {
+        padding: 25px 15px;
+    }
+
+    .my-order-card {
+        padding: 18px;
+    }
+
+    .my-order-top {
+        flex-direction: column;
+    }
+
+    .my-order-item {
+        font-size: 12px;
+    }
+
+    .orders-back-button,
+    .orders-shop-button,
+    .track-order-button {
+        text-align: center;
+    }
+}

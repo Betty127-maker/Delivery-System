@@ -1,0 +1,452 @@
+
+.admin-products-page {
+    min-height: 100vh;
+    background: #fff5f7;
+    color: #54212b;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* HEADER */
+
+.admin-products-header {
+    min-height: 70px;
+    padding: 15px 5%;
+    background: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    box-shadow: 0 2px 12px rgba(84, 33, 43, 0.06);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+.admin-products-logo {
+    color: #c41230;
+    font-size: 19px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.admin-products-header nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.admin-products-header nav a {
+    color: #54212b;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.admin-products-header nav a:hover {
+    color: #c41230;
+}
+
+/* PAGE CONTENT */
+
+.admin-products-content {
+    max-width: 1150px;
+    margin: auto;
+    padding: 35px 22px;
+}
+
+.admin-products-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.admin-products-heading p {
+    color: #c41230;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin: 0 0 8px;
+}
+
+.admin-products-heading h1 {
+    color: #54212b;
+    font-size: 27px;
+    margin: 0 0 8px;
+}
+
+.admin-products-heading span {
+    color: #886b72;
+    font-size: 13px;
+}
+
+.product-count {
+    background: #ffe8ed;
+    color: #c41230;
+    padding: 10px 17px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* FORM AND CATALOGUE CARDS */
+
+.admin-product-form,
+.admin-products-list {
+    background: #ffffff;
+    border: 1px solid #f3d5dc;
+    border-radius: 19px;
+    padding: 25px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 15px rgba(84, 33, 43, 0.04);
+}
+
+.admin-product-form h2,
+.admin-list-heading h2 {
+    color: #54212b;
+    font-size: 19px;
+    margin: 0 0 20px;
+}
+
+/* PRODUCT FORM */
+
+.admin-form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.admin-form-grid label {
+    display: block;
+    margin-bottom: 8px;
+    color: #684b52;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.admin-form-grid input {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 45px;
+    padding: 12px 14px;
+    border: 1px solid #edcbd4;
+    border-radius: 12px;
+    background: #fffafa;
+    color: #54212b;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-form-grid input::placeholder {
+    color: #b59da2;
+}
+
+.admin-form-grid input:focus {
+    border-color: #c41230;
+    box-shadow: 0 0 0 3px rgba(196, 18, 48, 0.1);
+}
+
+.admin-form-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
+
+.admin-form-buttons button {
+    padding: 12px 22px;
+    background: #c41230;
+    color: #ffffff;
+    border: none;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.admin-form-buttons button:hover:not(:disabled) {
+    background: #a20f27;
+    transform: translateY(-1px);
+}
+
+.admin-form-buttons button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.admin-form-buttons .cancel-edit-button {
+    background: #eee6e8;
+    color: #684b52;
+}
+
+.admin-form-buttons .cancel-edit-button:hover {
+    background: #e3d5d9;
+}
+
+/* SUCCESS AND ERROR MESSAGES */
+
+.admin-error,
+.admin-success {
+    padding: 12px 15px;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 16px;
+}
+
+.admin-error {
+    background: #fff0f3;
+    color: #a20f27;
+    border: 1px solid #f3ccd5;
+}
+
+.admin-success {
+    background: #edf8ef;
+    color: #286338;
+    border: 1px solid #cce8d0;
+}
+
+/* PRODUCT CATALOGUE HEADING */
+
+.admin-list-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.admin-list-heading h2 {
+    margin: 0;
+}
+
+.admin-list-heading button {
+    border: 1px solid #f0cbd4;
+    color: #c41230;
+    background: #ffffff;
+    padding: 10px 17px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+
+.admin-list-heading button:hover {
+    background: #fff0f3;
+    border-color: #c41230;
+}
+
+/* PRODUCTS TABLE */
+
+.admin-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 12px;
+}
+
+.admin-products-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.admin-products-table th,
+.admin-products-table td {
+    padding: 15px 13px;
+    border-bottom: 1px solid #f3e5e9;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.admin-products-table th {
+    color: #684b52;
+    background: #fff5f7;
+    font-weight: bold;
+}
+
+.admin-products-table td {
+    color: #54212b;
+}
+
+.admin-products-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.admin-products-table tbody tr:hover {
+    background: #fff9fa;
+}
+
+.admin-products-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* PRODUCT STATUS */
+
+.product-status {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.active-status {
+    background: #e8f5e9;
+    color: #286338;
+}
+
+.inactive-status {
+    background: #f1eeee;
+    color: #666666;
+}
+
+/* PRODUCT ACTION BUTTONS */
+
+.admin-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.admin-actions button {
+    border: none;
+    border-radius: 30px;
+    padding: 8px 13px;
+    background: #ffe8ed;
+    color: #c41230;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.admin-actions button:hover {
+    background: #fbd5df;
+}
+
+.admin-actions .status-action {
+    background: #f1eeee;
+    color: #555555;
+}
+
+.admin-actions .status-action:hover {
+    background: #e5dfe1;
+}
+
+/* EMPTY STATE */
+
+.admin-empty-message {
+    padding: 40px 15px;
+    text-align: center;
+    color: #886b72;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.admin-empty-message span {
+    font-size: 40px;
+}
+
+.admin-empty-message h3 {
+    color: #c41230;
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.admin-empty-message p {
+    margin: 0;
+}
+
+/* ACCESSIBILITY */
+
+.admin-products-page button:focus-visible,
+.admin-products-page a:focus-visible,
+.admin-products-page input:focus-visible {
+    outline: 3px solid rgba(196, 18, 48, 0.25);
+    outline-offset: 3px;
+}
+
+/* TABLET */
+
+@media (max-width: 850px) {
+    .admin-form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-products-header {
+        justify-content: center;
+    }
+
+    .admin-products-heading h1 {
+        font-size: 24px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .admin-products-header {
+        justify-content: center;
+    }
+
+    .admin-products-header nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .admin-products-content {
+        padding: 25px 14px;
+    }
+
+    .admin-products-heading h1 {
+        font-size: 22px;
+    }
+
+    .admin-product-form,
+    .admin-products-list {
+        padding: 17px;
+    }
+
+    .admin-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-form-buttons {
+        flex-direction: column;
+    }
+
+    .admin-form-buttons button {
+        width: 100%;
+    }
+
+    .admin-list-heading {
+        align-items: flex-start;
+    }
+
+    .admin-products-table th,
+    .admin-products-table td {
+        padding: 12px 10px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 380px) {
+    .admin-products-header nav {
+        gap: 11px;
+    }
+
+    .admin-products-header nav a {
+        font-size: 12px;
+    }
+
+    .admin-list-heading {
+        flex-wrap: wrap;
+    }
+}

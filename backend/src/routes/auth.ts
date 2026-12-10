@@ -7,8 +7,8 @@ const router = Router();
 
 const JWT_SECRET = process.env.JWT_SECRET;
 
-if (!JWT_SECRET) {
-    throw new Error("JWT_SECRET is missing from .env");
+if (!JWT_SECRET || (process.env.NODE_ENV === "production" && JWT_SECRET.length < 32)) {
+    throw new Error("Set JWT_SECRET; use at least 32 characters in production.");
 }
 
 // REGISTER
@@ -41,7 +41,12 @@ router.post("/register", async (req, res) => {
         const cleanName = full_name.trim();
         const cleanEmail = email.trim().toLowerCase();
 
-        if (!cleanName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+        if (
+            !cleanName ||
+            cleanName.length > 150 ||
+            cleanEmail.length > 254 ||
+            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)
+        ) {
             return res.status(400).json({
                 message: "Enter a valid name and email"
             });

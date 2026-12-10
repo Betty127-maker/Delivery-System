@@ -1,71 +1,152 @@
 
-import { Link } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
 import "./dashboard.css";
 
 function Dashboard() {
-    const user = JSON.parse(localStorage.getItem("user") || "null");
+    const user = (() => {
+        try {
+            return JSON.parse(localStorage.getItem("user") || "null");
+        } catch {
+            return null;
+        }
+    })();
+
+    // Protect the customer dashboard.
+    if (!user || user.role !== "customer") {
+        if (user?.role === "admin") {
+            return <Navigate to="/admin/dashboard" replace />;
+        }
+
+        if (user?.role === "driver") {
+            return <Navigate to="/driver/dashboard" replace />;
+        }
+
+        return <Navigate to="/login" replace />;
+    }
+
+    const handleLogout = () => {
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+        window.location.href = "/login";
+    };
 
     return (
         <div className="dashboard">
+
             <nav className="dashboard-nav">
-                <h2 className="dashboard-logo">Sweet Of Stars</h2>
+                <Link to="/" className="dashboard-logo">
+                    ⭐ Sweets of Stars
+                </Link>
 
                 <div className="nav-links">
-                    <Link to="/dashboard">Home</Link>
-                   <Link to="/products">Shop Now</Link>
-                    <Link to="/profile">Profile</Link>
+                    <Link to="/products">Shop</Link>
+                    <Link to="/orders">My Orders</Link>
+                    <Link to="/cart">My Cart</Link>
                 </div>
 
                 <button
                     className="logout-btn"
-                    onClick={() => {
-                        localStorage.removeItem("token");
-                        localStorage.removeItem("user");
-                        window.location.href = "/login";
-                    }}
+                    onClick={handleLogout}
                 >
                     Logout
                 </button>
             </nav>
 
             <main className="dashboard-content">
+
                 <section className="welcome-section">
-                    <div>
-                        <h1>Welcome back, {user?.full_name || "Customer"}!</h1>
-                        <p>What would you like to do today?</p>
+                    <div className="welcome-text">
+                        <span className="welcome-label">
+                            CUSTOMER DASHBOARD
+                        </span>
+
+                        <h1>
+                            Welcome back, {user.full_name || "Customer"}! 🍬
+                        </h1>
+
+                        <p>
+                            Your next favourite treat is waiting for you.
+                            Explore our sweets and enjoy something delicious!
+                        </p>
+
+                        <Link to="/products" className="welcome-button">
+                            Explore Sweets →
+                        </Link>
                     </div>
 
-                    <span className="welcome-icon">🚚</span>
+                    <div className="welcome-icon">🍭</div>
+                </section>
+
+                <section className="dashboard-heading">
+                    <h2>Your Sweet Corner</h2>
+                    <p>Everything you need, all in one place.</p>
                 </section>
 
                 <section className="dashboard-actions">
+
                     <div className="dashboard-card">
-                        <span>📦</span>
-                        <h3>Place an Order</h3>
-                        <p>Send a package to your destination.</p>
-                        <Link to="/place-order">Get Started</Link>
+                        <span className="card-icon">🛍️</span>
+                        <h3>Shop Sweets</h3>
+                        <p>
+                            Explore chocolates, sour sweets, candies
+                            and all your favourite treats.
+                        </p>
+                        <Link to="/products">Start Shopping →</Link>
                     </div>
 
                     <div className="dashboard-card">
-                        <span>📍</span>
+                        <span className="card-icon">🛒</span>
+                        <h3>My Cart</h3>
+                        <p>
+                            View your selected sweets and
+                            prepare your next order.
+                        </p>
+                        <Link to="/cart">View My Cart →</Link>
+                    </div>
+
+                    <div className="dashboard-card">
+                        <span className="card-icon">📍</span>
                         <h3>Track Delivery</h3>
-                        <p>Check the progress of your delivery.</p>
-                        <Link to="/track-order">Track Now</Link>
+                        <p>
+                            Follow your order and check
+                            its latest delivery progress.
+                        </p>
+                        <Link to="/track-order">Track My Order →</Link>
                     </div>
 
                     <div className="dashboard-card">
-                        <span>📋</span>
+                        <span className="card-icon">📋</span>
                         <h3>My Orders</h3>
-                        <p>View your previous and current orders.</p>
-                        <Link to="/orders">View Orders</Link>
+                        <p>
+                            View your current orders
+                            and previous purchases.
+                        </p>
+                        <Link to="/orders">View My Orders →</Link>
                     </div>
+
                 </section>
 
                 <section className="recent-orders">
-                    <h2>Recent Orders</h2>
-                    <p>Your recent deliveries will appear here.</p>
+                    <div>
+                        <span className="recent-icon">🍫</span>
+                        <h2>Life is sweeter with Sweets of Stars!</h2>
+                        <p>
+                            Find something delicious today.
+                            Your favourite treats are just a few clicks away.
+                        </p>
+                    </div>
+
+                    <Link to="/products">
+                        Browse Our Collection →
+                    </Link>
                 </section>
+
             </main>
+
+            <footer className="dashboard-footer">
+                ⭐ Sweets of Stars — Making every day a little sweeter!
+            </footer>
+
         </div>
     );
 }

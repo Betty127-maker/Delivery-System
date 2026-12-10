@@ -2,13 +2,13 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "./cart.css";
+import { getProductImage, isPackagedProduct } from "../productImages";
 
 type CartItem = {
     id: number;
     name: string;
     category: string;
     price: number;
-    emoji: string;
     quantity: number;
 };
 
@@ -67,25 +67,23 @@ function Cart() {
         <div className="cart-page">
             <header className="cart-header">
                 <Link to="/dashboard" className="cart-logo">
-                    ⭐ Sweets of Stars
+                    Ã¢Â­Â Sweets of Stars
                 </Link>
 
                 <nav>
-                    <Link to="/dashboard">Home</Link>
                     <Link to="/products">Shop</Link>
-                    <Link to="/cart">My Cart</Link>
                 </nav>
             </header>
 
             <main className="cart-content">
                 <div className="cart-title">
-                    <h1>My Shopping Cart 🛒</h1>
+                    <h1>My Shopping Cart Ã°Å¸â€ºâ€™</h1>
                     <p>You have {totalItems} item(s) in your cart.</p>
                 </div>
 
                 {cart.length === 0 ? (
                     <section className="empty-cart">
-                        <span>🍬</span>
+                        <span>Ã°Å¸ÂÂ¬</span>
                         <h2>Your cart is empty!</h2>
                         <p>There are lots of sweet treats waiting for you.</p>
                         <Link to="/products">Explore Sweets</Link>
@@ -96,7 +94,9 @@ function Cart() {
                             {cart.map((item) => (
                                 <article className="cart-item" key={item.id}>
                                     <div className="cart-item-picture">
-                                        {item.emoji}
+                                        <img src={getProductImage(item.category, item.name)}
+                                            className={isPackagedProduct(item.name) ? "packaged-product" : undefined}
+                                            alt="" />
                                     </div>
 
                                     <div className="cart-item-info">
@@ -112,7 +112,7 @@ function Cart() {
                                             onClick={() => decreaseQuantity(item.id)}
                                             aria-label={`Decrease ${item.name} quantity`}
                                         >
-                                            −
+                                            Ã¢Ë†â€™
                                         </button>
 
                                         <span>{item.quantity}</span>

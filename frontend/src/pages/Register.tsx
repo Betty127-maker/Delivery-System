@@ -1,9 +1,9 @@
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./auth.css";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+import { API_URL } from "../api";
 
 function Register() {
     const navigate = useNavigate();
@@ -12,123 +12,353 @@ function Register() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
+
+    const [showPassword, setShowPassword] = useState(false);
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
     const [message, setMessage] = useState("");
     const [loading, setLoading] = useState(false);
 
-    const handleRegister = async (e: React.FormEvent<HTMLFormElement>) => {
+    const passwordsMatch =
+        confirmPassword.length > 0 &&
+        password === confirmPassword;
+
+    const handleRegister = async (
+        e: FormEvent<HTMLFormElement>
+    ) => {
         e.preventDefault();
         setMessage("");
 
-        if (password !== confirmPassword) {
-            setMessage("Passwords do not match.");
+        if (fullName.trim().length < 2) {
+            setMessage("Please enter your full name.");
             return;
         }
 
         if (password.length < 8) {
-            setMessage("Password must be at least 8 characters.");
+            setMessage("Your password must be at least 8 characters.");
+            return;
+        }
+
+        if (password !== confirmPassword) {
+            setMessage("Your passwords do not match.");
             return;
         }
 
         try {
             setLoading(true);
 
-            const response = await fetch(`${API_URL}/api/auth/register`, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    full_name: fullName,
-                    email,
-                    password
-                })
-            });
+            const response = await fetch(
+                `${API_URL}/api/auth/register`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        full_name: fullName.trim(),
+                        email: email.trim(),
+                        password
+                    })
+                }
+            );
 
             const data = await response.json();
 
             if (!response.ok) {
-                setMessage(data.message || "Registration failed.");
+                setMessage(
+                    data.message || "Registration failed. Please try again."
+                );
+                return;
+            }
+
+            if (!data.token || !data.user) {
+                setMessage(
+                    "Your account was created, but the server returned an invalid login response. Please try logging in."
+                );
                 return;
             }
 
             localStorage.setItem("token", data.token);
-            localStorage.setItem("user", JSON.stringify(data.user));
+            localStorage.setItem(
+                "user",
+                JSON.stringify(data.user)
+            );
 
             navigate("/");
-        } catch (error) {
-            setMessage("Could not connect to the server. Please try again.");
+
+        } catch {
+            setMessage(
+                "Unable to connect to the server. Please try again."
+            );
         } finally {
             setLoading(false);
         }
     };
 
     return (
-        <div className="auth-page">
+        <div className="auth-page register-page">
             <div className="auth-card">
-                <div className="auth-logo">Sweets Of Stars</div>
 
-                <h1>Create Account</h1>
-                <p className="auth-subtitle">
-                    Join Our Community of Satisfied Stars.
-                </p>
+                {/* BRAND */}
 
-                <form onSubmit={handleRegister}>
-                    <label htmlFor="fullName">Full Name</label>
-                    <input
-                        id="fullName"
-                        type="text"
-                        placeholder="Enter your full name"
-                        value={fullName}
-                        onChange={(e) => setFullName(e.target.value)}
-                        maxLength={100}
-                        required
-                    />
+                <div className="auth-brand">
+                    <div className="auth-brand-icon">★</div>
 
-                    <label htmlFor="registerEmail">Email Address</label>
-                    <input
-                        id="registerEmail"
-                        type="email"
-                        placeholder="Enter your email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        maxLength={150}
-                        required
-                    />
+                    <div className="auth-logo">
+                        SWEETS <span>OF STARS</span>
+                    </div>
 
-                    <label htmlFor="registerPassword">Password</label>
-                    <input
-                        id="registerPassword"
-                        type="password"
-                        placeholder="At least 8 characters"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        minLength={8}
-                        required
-                    />
+                    <p className="auth-tagline">
+                        Taste To Be A Star.
+                    </p>
+                </div>
 
-                    <label htmlFor="confirmPassword">Confirm Password</label>
-                    <input
-                        id="confirmPassword"
-                        type="password"
-                        placeholder="Enter your password again"
-                        value={confirmPassword}
-                        onChange={(e) => setConfirmPassword(e.target.value)}
-                        required
-                    />
+                {/* HEADING */}
+
+                <div className="auth-heading">
+                    <span className="auth-welcome">
+                        JOIN OUR COMMUNITY
+                    </span>
+
+                    <h1>Create Account</h1>
+
+                    <p>
+                        Create your account and discover something sweet.
+                    </p>
+                </div>
+
+                {/* REGISTRATION FORM */}
+
+                <form
+                    onSubmit={handleRegister}
+                    className="auth-form"
+                >
+
+                    {/* FULL NAME */}
+
+                    <div className="auth-field">
+                        <label htmlFor="fullName">
+                            Full Name
+                        </label>
+
+                        <div className="auth-input-wrapper">
+                            <span className="auth-input-icon">
+                                ♙
+                            </span>
+
+                            <input
+                                id="fullName"
+                                type="text"
+                                placeholder="Enter your full name"
+                                value={fullName}
+                                onChange={(e) =>
+                                    setFullName(e.target.value)
+                                }
+                                maxLength={100}
+                                autoComplete="name"
+                                required
+                                disabled={loading}
+                            />
+                        </div>
+                    </div>
+
+                    {/* EMAIL */}
+
+                    <div className="auth-field">
+                        <label htmlFor="registerEmail">
+                            Email Address
+                        </label>
+
+                        <div className="auth-input-wrapper">
+                            <span className="auth-input-icon">
+                                ✉
+                            </span>
+
+                            <input
+                                id="registerEmail"
+                                type="email"
+                                placeholder="name@example.com"
+                                value={email}
+                                onChange={(e) =>
+                                    setEmail(e.target.value)
+                                }
+                                maxLength={150}
+                                autoComplete="email"
+                                required
+                                disabled={loading}
+                            />
+                        </div>
+                    </div>
+
+                    {/* PASSWORD */}
+
+                    <div className="auth-field">
+                        <label htmlFor="registerPassword">
+                            Password
+                        </label>
+
+                        <div className="auth-input-wrapper">
+                            <span className="auth-input-icon">
+                                ●
+                            </span>
+
+                            <input
+                                id="registerPassword"
+                                type={
+                                    showPassword ? "text" : "password"
+                                }
+                                placeholder="At least 8 characters"
+                                value={password}
+                                onChange={(e) =>
+                                    setPassword(e.target.value)
+                                }
+                                minLength={8}
+                                autoComplete="new-password"
+                                required
+                                disabled={loading}
+                            />
+
+                            <button
+                                type="button"
+                                className="auth-password-toggle"
+                                onClick={() =>
+                                    setShowPassword(!showPassword)
+                                }
+                                aria-label={
+                                    showPassword
+                                        ? "Hide password"
+                                        : "Show password"
+                                }
+                                disabled={loading}
+                            >
+                                {showPassword ? "Hide" : "Show"}
+                            </button>
+                        </div>
+
+                        <span className="auth-helper-text">
+                            Use at least 8 characters.
+                        </span>
+                    </div>
+
+                    {/* CONFIRM PASSWORD */}
+
+                    <div className="auth-field">
+                        <label htmlFor="confirmPassword">
+                            Confirm Password
+                        </label>
+
+                        <div className="auth-input-wrapper">
+                            <span className="auth-input-icon">
+                                ●
+                            </span>
+
+                            <input
+                                id="confirmPassword"
+                                type={
+                                    showConfirmPassword
+                                        ? "text"
+                                        : "password"
+                                }
+                                placeholder="Enter your password again"
+                                value={confirmPassword}
+                                onChange={(e) =>
+                                    setConfirmPassword(e.target.value)
+                                }
+                                autoComplete="new-password"
+                                required
+                                disabled={loading}
+                            />
+
+                            <button
+                                type="button"
+                                className="auth-password-toggle"
+                                onClick={() =>
+                                    setShowConfirmPassword(
+                                        !showConfirmPassword
+                                    )
+                                }
+                                aria-label={
+                                    showConfirmPassword
+                                        ? "Hide confirmation password"
+                                        : "Show confirmation password"
+                                }
+                                disabled={loading}
+                            >
+                                {showConfirmPassword ? "Hide" : "Show"}
+                            </button>
+                        </div>
+
+                        {confirmPassword.length > 0 && (
+                            <span
+                                className={
+                                    passwordsMatch
+                                        ? "auth-password-match"
+                                        : "auth-password-mismatch"
+                                }
+                            >
+                                {passwordsMatch
+                                    ? "✓ Passwords match"
+                                    : "Passwords do not match"}
+                            </span>
+                        )}
+                    </div>
+
+                    {/* ERROR MESSAGE */}
 
                     {message && (
-                        <p className="auth-error" role="alert">{message}</p>
+                        <div
+                            className="auth-error"
+                            role="alert"
+                        >
+                            <span>!</span>
+                            {message}
+                        </div>
                     )}
 
-                    <button type="submit" disabled={loading}>
-                        {loading ? "Creating account..." : "Create Account"}
+                    {/* SUBMIT */}
+
+                    <button
+                        type="submit"
+                        className="auth-submit"
+                        disabled={loading}
+                    >
+                        {loading ? (
+                            <>
+                                <span className="auth-spinner"></span>
+                                Creating account...
+                            </>
+                        ) : (
+                            <>
+                                Create Account
+                                <span>→</span>
+                            </>
+                        )}
                     </button>
+
                 </form>
 
+                {/* DIVIDER */}
+
+                <div className="auth-divider">
+                    <span>OR</span>
+                </div>
+
+                {/* LOGIN LINK */}
+
                 <p className="auth-switch">
-                    Already have an account?{" "}
-                    <Link to="/login">Login here</Link>
+                    Already have an account?
+                    <Link to="/login">
+                        Sign In
+                    </Link>
                 </p>
+
+                {/* FOOTER */}
+
+                <div className="auth-footer">
+                    <span>★</span>
+                    Made with sweetness at Sweets Of Stars
+                </div>
+
             </div>
         </div>
     );
