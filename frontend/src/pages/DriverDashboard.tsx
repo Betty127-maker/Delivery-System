@@ -5,7 +5,35 @@ import "./driver-dashboard.css";
 
 import { API_URL } from "../api";
 
-function getDriverName() {
+type DeliveryItem = {
+    id: number;
+    product_name: string;
+    quantity: number;
+    line_total: number | string;
+};
+
+type Delivery = {
+    id: number;
+    customer_name: string;
+    contact_number: string;
+    delivery_address: string;
+    delivery_date: string;
+    delivery_time: string;
+    delivery_notes: string | null;
+    total_amount: number | string;
+    status: string;
+    items: DeliveryItem[];
+};
+
+type DeliveryFilter =
+    | "all"
+    | "assigned"
+    | "out_for_delivery"
+    | "delivered";
+
+type DeliveryUpdateStatus = "out_for_delivery" | "delivered";
+
+function getDriverName(): string {
     try {
         const user = JSON.parse(
             localStorage.getItem("user") || "null"
@@ -17,7 +45,7 @@ function getDriverName() {
     }
 }
 
-function formatDeliveryDate(date) {
+function formatDeliveryDate(date: string): string {
     if (!date) return "Not specified";
 
     const parsedDate = new Date(`${date.slice(0, 10)}T00:00:00`);
@@ -33,23 +61,24 @@ function formatDeliveryDate(date) {
     });
 }
 
-function formatStatus(status) {
+function formatStatus(status: string): string {
     return status.replace(/_/g, " ");
 }
 
 function DriverDashboard() {
     const navigate = useNavigate();
 
-    const [deliveries, setDeliveries] = useState([]);
+    const [deliveries, setDeliveries] = useState<Delivery[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [message, setMessage] = useState("");
-    const [savingId, setSavingId] = useState(null);
-    const [activeFilter, setActiveFilter] = useState("all");
+    const [savingId, setSavingId] = useState<number | null>(null);
+    const [activeFilter, setActiveFilter] =
+        useState<DeliveryFilter>("all");
 
     const driverName = getDriverName();
 
-    // Log out and return to login page.
+    // Log out and return to the login page.
     const handleLogout = () => {
         localStorage.removeItem("token");
         localStorage.removeItem("user");
@@ -89,7 +118,7 @@ function DriverDashboard() {
                 );
             }
 
-            const deliveryList = Array.isArray(data)
+            const deliveryList: Delivery[] = Array.isArray(data)
                 ? data
                 : data.deliveries;
 
@@ -115,7 +144,10 @@ function DriverDashboard() {
         void loadDeliveries();
     }, [loadDeliveries]);
 
-    const updateDeliveryStatus = async (deliveryId, status) => {
+    const updateDeliveryStatus = async (
+        deliveryId: number,
+        status: DeliveryUpdateStatus
+    ) => {
         if (savingId !== null) return;
 
         if (status === "delivered") {
@@ -194,7 +226,11 @@ function DriverDashboard() {
         );
     }, [deliveries, activeFilter]);
 
-    const filters = [
+    const filters: {
+        value: DeliveryFilter;
+        label: string;
+        count: number;
+    }[] = [
         {
             value: "all",
             label: "All",
@@ -486,3 +522,4 @@ function DriverDashboard() {
 }
 
 export default DriverDashboard;
+
