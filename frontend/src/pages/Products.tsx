@@ -140,7 +140,7 @@ function Products() {
         <div className="products-page">
             <header className="products-nav">
                 <Link to="/" className="products-logo">
-                    Ã¢Â­Â Sweets of Stars
+                    Sweets of Stars
                 </Link>
 
                 <nav>
@@ -148,7 +148,7 @@ function Products() {
                 </nav>
 
                 <Link to="/cart" className="cart-link">
-                    Ã°Å¸â€ºâ€™ Cart ({cartCount})
+                    Cart ({cartCount})
                 </Link>
             </header>
 
@@ -158,7 +158,7 @@ function Products() {
                         WELCOME TO SWEETS OF STARS
                     </p>
 
-                    <h1>Life is sweeter with a little treat! Ã°Å¸ÂÂ­</h1>
+                    <h1>Life is sweeter with a little treat!</h1>
 
                     <p>
                         Find your favourite sweets and have them
